@@ -302,6 +302,10 @@ setGeneratedImg(url);
           {/* Action buttons */}
           {motivation && !chatLoading && (
             <div style={{display:"flex",gap:"10px",flexWrap:"wrap",justifyContent:"center"}}>
+              <button onClick={()=>{ const text = encodeURIComponent(`"${motivation}"\n\n✦ Langkah Nyata:\n${solutions.map((s,i)=>`${i+1}. ${s}`).join("\n")}\n\nkehedlabs`); window.open(`https://wa.me/?text=${text}`,"_blank"); }}
+  style={{padding:"12px 22px",borderRadius:"50px",border:"none",background:"linear-gradient(135deg,#25D366,#128C7E)",color:"#fff",fontSize:"13px",fontFamily:"'Nunito',sans-serif",fontWeight:600,boxShadow:"0 6px 20px rgba(37,211,102,0.35)",display:"flex",alignItems:"center",gap:"6px"}}>
+  <span style={{fontSize:"16px"}}>💬</span> Share WhatsApp
+</button>
               <button onClick={handleDownloadCard} style={{padding:"12px 22px",borderRadius:"50px",border:"none",background:"linear-gradient(135deg,#e8a4c0,#c9b4e8)",color:"#fff",fontSize:"13px",fontFamily:"'Nunito',sans-serif",fontWeight:600,boxShadow:"0 6px 20px rgba(200,140,200,0.35)",display:"flex",alignItems:"center",gap:"6px"}}>⬇ Unduh PNG</button>
               <button onClick={handleCopy} style={{padding:"12px 22px",borderRadius:"50px",border:"1px solid rgba(200,160,200,0.5)",background:"rgba(255,255,255,0.7)",backdropFilter:"blur(10px)",color:copied?"#b089b0":"#a070a0",fontSize:"13px",fontFamily:"'Nunito',sans-serif",fontWeight:600,display:"flex",alignItems:"center",gap:"6px"}}>{copied?"✓ Tersalin!":"⎘ Salin Teks"}</button>
             </div>
