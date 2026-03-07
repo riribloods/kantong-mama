@@ -102,14 +102,19 @@ Aturan: Bahasa Indonesia. Motivasi puitis & lembut. Solusi praktis & relevan. Na
     const style = IMAGE_STYLES.find(s=>s.id===selectedStyle);
     const fullPrompt = `${style.prompt}, ${imgPrompt}, high quality, detailed, beautiful illustration`;
     try {
-      const res = await fetch("/api/imagine", {
-        method:"POST", headers:{"Content-Type":"application/json"},
-        body: JSON.stringify({ prompt: fullPrompt }),
-      });
-      if (!res.ok) throw new Error("Gagal generate gambar");
-      const blob = await res.blob();
-      const url = URL.createObjectURL(blob);
-      setGeneratedImg(url);
+const res = await fetch("/api/imagine", {
+  method:"POST", headers:{"Content-Type":"application/json"},
+  body: JSON.stringify({ prompt: fullPrompt }),
+});
+const contentType = res.headers.get("content-type") || "";
+if (contentType.includes("application/json")) {
+  const data = await res.json();
+  if (data.error) throw new Error(data.error);
+}
+const blob = await res.blob();
+if (blob.size < 100) throw new Error("Gambar kosong, coba lagi");
+const url = URL.createObjectURL(blob);
+setGeneratedImg(url);
     } catch(e) {
       setImgError("Gagal membuat gambar. Coba lagi ya 🌸");
     } finally { setImgLoading(false); }
