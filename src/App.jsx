@@ -67,7 +67,7 @@ export default function App() {
       const res = await fetch("/api/chat", {
         method:"POST", headers:{"Content-Type":"application/json"},
         body: JSON.stringify({
-          system: `Kamu adalah Kantong Mama — teman curhat yang hangat, bijak, dan penuh kasih sayang dari Kehed Universe.
+          system: `Kamu adalah Kantong Mama — teman curhat yang hangat, bijak, dan penuh kasih sayang dari KehedLabs.
 Tugasmu: Baca curahan hati pengguna, lalu berikan respons dalam format JSON berikut TANPA teks apapun di luar JSON:
 {
   "motivasi": "Kalimat motivasi pendek yang puitis, emosional, menyentuh hati. Maksimal 25 kata. Bahasa Indonesia. Gaya viral TikTok/Instagram. Jangan toxic positif.",
@@ -122,7 +122,7 @@ setGeneratedImg(url);
 
   const shareWhatsApp = () => {
     if (!generatedImg) return;
-    const text = encodeURIComponent(`✨ Dibuat dengan Kantong Mama\n\n"${imgPrompt}"\n\ndeveloped by Kehed Universe`);
+    const text = encodeURIComponent(`✨ Dibuat dengan Cinta\n\n"${imgPrompt}"\n\nKehedLabs ©2026`);
     window.open(`https://wa.me/?text=${text}`, "_blank");
   };
 
@@ -136,7 +136,7 @@ setGeneratedImg(url);
 
   const handleCopy = () => {
     if (!motivation) return;
-    navigator.clipboard.writeText(`"${motivation}"\n\n✦ Langkah Nyata:\n${solutions.map((s,i)=>`${i+1}. ${s}`).join("\n")}\n\n@KantongMama`);
+    navigator.clipboard.writeText(`"${motivation}"\n\n✦ Langkah Nyata:\n${solutions.map((s,i)=>`${i+1}. ${s}`).join("\n")}\n\KehedLabs ©2026`);
     setCopied(true); setTimeout(()=>setCopied(false),2000);
   };
 
@@ -162,7 +162,7 @@ setGeneratedImg(url);
     ctx.font="300 26px Arial,sans-serif"; ctx.fillStyle="#c4a8c4"; ctx.fillText("✦  LANGKAH NYATA  ✦",540,ay+50);
     ctx.font="400 36px Arial,sans-serif"; ctx.fillStyle="#6a4a6a"; ctx.textAlign="left";
     solutions.forEach((sol,idx)=>{ const ls=[]; let lc=`🌸  ${sol}`; const ws=lc.split(" "); let ll=""; for(const w of ws){ const t=ll?ll+" "+w:w; if(ctx.measureText(t).width>820&&ll){ls.push(ll);ll=w;}else ll=t; } ls.push(ll); ls.forEach((l,li)=>ctx.fillText(l,130,ay+110+idx*120+li*45)); });
-    ctx.textAlign="center"; ctx.font="italic 500 34px Georgia,serif"; ctx.fillStyle="#c4a8c4"; ctx.fillText("@KantongMama",540,1840);
+    ctx.textAlign="center"; ctx.font="italic 500 34px Georgia,serif"; ctx.fillStyle="#c4a8c4"; ctx.fillText("KehedLabs ©2026",540,1840);
     const link=document.createElement("a"); link.download="kantong-mama.png"; link.href=canvas.toDataURL("image/png"); link.click();
   };
 
@@ -216,7 +216,7 @@ setGeneratedImg(url);
 
       {/* ── Header ── */}
       <div style={{textAlign:"center",padding:"44px 20px 28px",position:"relative",zIndex:10}}>
-        <span style={{fontSize:"11px",letterSpacing:"0.3em",color:"#b89ab8",fontWeight:300,textTransform:"uppercase"}}>✦ kehed universe ✦</span>
+        <span style={{fontSize:"11px",letterSpacing:"0.3em",color:"#b89ab8",fontWeight:300,textTransform:"uppercase"}}>✦ dibuat dengan cinta ✦</span>
         <h1 style={{fontFamily:"'Playfair Display',serif",fontSize:"clamp(38px,7vw,62px)",fontWeight:700,color:"#5a3a5a",margin:"6px 0 0",lineHeight:1.1,letterSpacing:"-0.01em"}}>
           Kantong<span style={{fontStyle:"italic",color:"#c080b0",fontWeight:400}}> Mama</span>
         </h1>
@@ -294,7 +294,7 @@ setGeneratedImg(url);
               </>)}
               <div style={{textAlign:"center",marginTop:"16px",position:"relative",zIndex:2}}>
                 <div style={{width:"40px",height:"1px",background:"linear-gradient(90deg,transparent,#e8a4c0,transparent)",margin:"0 auto 6px"}}/>
-                <span style={{fontFamily:"'Dancing Script',cursive",fontSize:"13px",color:"#c4a8c4"}}>@KantongMama</span>
+                <span style={{fontFamily:"'Dancing Script',cursive",fontSize:"13px",color:"#c4a8c4"}}>KehedLabs ©2026</span>
               </div>
             </div>
           )}
@@ -375,16 +375,12 @@ setGeneratedImg(url);
               <div style={{borderRadius:"28px",overflow:"hidden",border:"1px solid rgba(232,164,192,0.4)",boxShadow:"0 12px 40px rgba(200,140,200,0.25)",position:"relative"}}>
                 <img src={generatedImg} alt="Generated" style={{width:"100%",display:"block"}}/>
                 <div style={{position:"absolute",bottom:0,left:0,right:0,background:"linear-gradient(transparent,rgba(90,58,90,0.6))",padding:"20px 16px 14px",display:"flex",justifyContent:"space-between",alignItems:"flex-end"}}>
-                  <span style={{fontFamily:"'Dancing Script',cursive",fontSize:"14px",color:"rgba(255,255,255,0.8)"}}>@KantongMama</span>
+                  <span style={{fontFamily:"'Dancing Script',cursive",fontSize:"14px",color:"rgba(255,255,255,0.8)"}}>KehedLabs ©2026</span>
                 </div>
               </div>
 
               {/* Share & download buttons */}
               <div style={{display:"flex",gap:"10px",marginTop:"14px",flexWrap:"wrap",justifyContent:"center"}}>
-                <button onClick={shareWhatsApp}
-                  style={{padding:"13px 22px",borderRadius:"50px",border:"none",background:"linear-gradient(135deg,#25D366,#128C7E)",color:"#fff",fontSize:"13px",fontFamily:"'Nunito',sans-serif",fontWeight:700,boxShadow:"0 6px 20px rgba(37,211,102,0.35)",display:"flex",alignItems:"center",gap:"7px"}}>
-                  <span style={{fontSize:"16px"}}>💬</span> Share WhatsApp
-                </button>
                 <button onClick={downloadImg}
                   style={{padding:"13px 22px",borderRadius:"50px",border:"none",background:"linear-gradient(135deg,#e8a4c0,#c9b4e8)",color:"#fff",fontSize:"13px",fontFamily:"'Nunito',sans-serif",fontWeight:700,boxShadow:"0 6px 20px rgba(200,140,200,0.35)",display:"flex",alignItems:"center",gap:"7px"}}>
                   ⬇ Unduh Gambar
