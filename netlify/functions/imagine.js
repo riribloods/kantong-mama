@@ -5,9 +5,11 @@ export default async (req) => {
 
   try {
     const { prompt } = await req.json();
+    console.log("Prompt received:", prompt);
+    console.log("HF Key exists:", !!process.env.HF_API_KEY);
 
     const response = await fetch(
-      "https://api-inference.huggingface.co/models/Lykon/dreamshaper-8",
+      "https://router.huggingface.co/hf-inference/models/stabilityai/stable-diffusion-2-1",
       {
         method: "POST",
         headers: {
@@ -17,39 +19,46 @@ export default async (req) => {
         body: JSON.stringify({
           inputs: prompt,
           parameters: {
-            negative_prompt: "ugly, blurry, low quality, deformed, nsfw, violence",
-            num_inference_steps: 25,
+            negative_prompt: "ugly, blurry, low quality, deformed, nsfw",
+            num_inference_steps: 20,
             guidance_scale: 7.5,
-            width: 512,
-            height: 512,
           },
         }),
       }
     );
 
+    console.log("HF response status:", response.status);
+
     if (!response.ok) {
       const err = await response.text();
-      // Model mungkin sedang loading (cold start), tunggu dan coba lagi
-      if (response.status === 503) {
-        return new Response(JSON.stringify({ error: "Model sedang loading, coba lagi dalam 20 detik" }), {
-          status: 503, headers: { "Content-Type": "application/json" },
-        });
-      }
-      throw new Error(`HF error: ${err}`);
+      console.log("HF error body:", err);
+      throw new Error(`Status ${response.status}: ${err}`);
     }
 
     const imageBuffer = await response.arrayBuffer();
+    console.log("Image size:", imageBuffer.byteLength);
+
     return new Response(imageBuffer, {
       status: 200,
       headers: { "Content-Type": "image/jpeg" },
     });
 
   } catch (err) {
-    return new Response(JSON.stringify({ error: err.message }), {
-      status: 500,
-      headers: { "Content-Type": "application/json" },
-    });
+    console.log("Caught error:", err.message);
+    return new Response(
+      JSON.stringify({ error: err.message }),
+      { status: 500, headers: { "Content-Type": "application/json" } }
+    );
   }
 };
 
 export const config = { path: "/api/imagine" };
+```
+
+---
+
+Setelah save, push:
+```
+git add .
+git commit -m "add debug logging"
+git push
