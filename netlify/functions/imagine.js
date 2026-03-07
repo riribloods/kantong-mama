@@ -54,13 +54,3 @@ exports.handler = async function(event) {
     };
   }
 };
-```
-
----
-
-Push:
-```
-cd C:\MyApps\kantong-mama
-git add .
-git commit -m "debug imagine"
-git push
