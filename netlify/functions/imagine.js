@@ -7,7 +7,7 @@ exports.handler = async function(event) {
     const { prompt } = JSON.parse(event.body);
 
     const response = await fetch(
-      "https://router.huggingface.co/hf-inference/models/Ojimi/anime-kawai-diffusion",
+      "https://router.huggingface.co/hf-inference/models/black-forest-labs/FLUX.1-dev",
       {
         method: "POST",
         headers: {
@@ -16,11 +16,6 @@ exports.handler = async function(event) {
         },
         body: JSON.stringify({
           inputs: prompt,
-          parameters: {
-            negative_prompt: "ugly, blurry, low quality, deformed, nsfw, realistic, 3d",
-            num_inference_steps: 25,
-            guidance_scale: 8,
-          },
         }),
       }
     );
