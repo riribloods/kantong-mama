@@ -1,12 +1,10 @@
-export default async (req) => {
-  if (req.method !== "POST") {
-    return new Response("Method not allowed", { status: 405 });
+exports.handler = async function(event) {
+  if (event.httpMethod !== "POST") {
+    return { statusCode: 405, body: "Method not allowed" };
   }
 
   try {
-    const { prompt } = await req.json();
-    console.log("Prompt received:", prompt);
-    console.log("HF Key exists:", !!process.env.HF_API_KEY);
+    const { prompt } = JSON.parse(event.body);
 
     const response = await fetch(
       "https://router.huggingface.co/hf-inference/models/stabilityai/stable-diffusion-2-1",
@@ -27,38 +25,25 @@ export default async (req) => {
       }
     );
 
-    console.log("HF response status:", response.status);
-
     if (!response.ok) {
       const err = await response.text();
-      console.log("HF error body:", err);
       throw new Error(`Status ${response.status}: ${err}`);
     }
 
-    const imageBuffer = await response.arrayBuffer();
-    console.log("Image size:", imageBuffer.byteLength);
+    const buffer = await response.arrayBuffer();
+    const base64 = Buffer.from(buffer).toString("base64");
 
-    return new Response(imageBuffer, {
-      status: 200,
+    return {
+      statusCode: 200,
       headers: { "Content-Type": "image/jpeg" },
-    });
+      body: base64,
+      isBase64Encoded: true,
+    };
 
   } catch (err) {
-    console.log("Caught error:", err.message);
-    return new Response(
-      JSON.stringify({ error: err.message }),
-      { status: 500, headers: { "Content-Type": "application/json" } }
-    );
+    return {
+      statusCode: 500,
+      body: JSON.stringify({ error: err.message }),
+    };
   }
 };
-
-export const config = { path: "/api/imagine" };
-```
-
----
-
-Setelah save, push:
-```
-git add .
-git commit -m "add debug logging"
-git push
