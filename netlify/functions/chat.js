@@ -38,13 +38,3 @@ exports.handler = async function(event) {
     };
   }
 };
-```
-
----
-
-Setelah kedua file disave, push:
-```
-cd C:\MyApps\kantong-mama
-git add .
-git commit -m "fix commonjs functions"
-git push
