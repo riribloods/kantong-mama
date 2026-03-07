@@ -122,7 +122,7 @@ setGeneratedImg(url);
 
   const shareWhatsApp = () => {
     if (!generatedImg) return;
-    const text = encodeURIComponent(`✨ Dibuat dengan Kantong Mama\n\n"${imgPrompt}"\n\n@KantongMama`);
+    const text = encodeURIComponent(`✨ Dibuat dengan Kantong Mama\n\n"${imgPrompt}"\n\ndeveloped by Kehed Universe`);
     window.open(`https://wa.me/?text=${text}`, "_blank");
   };
 

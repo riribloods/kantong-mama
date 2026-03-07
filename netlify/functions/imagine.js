@@ -19,7 +19,7 @@ exports.handler = async function(event) {
         messages: [
           {
             role: "system",
-            content: "You are a prompt translator. Translate the user's image description to English. Make it detailed and vivid for image generation. Return ONLY the translated prompt, nothing else."
+            content: "You are a prompt translator for image generation. Translate the user's image description to English. Be very specific about gender - if user says 'pria/laki-laki/cowok' use 'handsome man, male character, masculine'. If user says 'wanita/perempuan/cewek' use 'beautiful woman, female character'. Make the prompt detailed and vivid. Return ONLY the translated prompt, nothing else."
           },
           {
             role: "user",
