@@ -7,7 +7,7 @@ exports.handler = async function(event) {
     const { prompt } = JSON.parse(event.body);
 
     const response = await fetch(
-      "https://router.huggingface.co/hf-inference/models/black-forest-labs/FLUX.1-dev",
+      "https://router.huggingface.co/hf-inference/models/runwayml/stable-diffusion-v1-5",
       {
         method: "POST",
         headers: {
@@ -16,11 +16,20 @@ exports.handler = async function(event) {
         },
         body: JSON.stringify({
           inputs: prompt,
+          parameters: {
+            negative_prompt: "ugly, blurry, low quality, deformed, nsfw",
+            num_inference_steps: 20,
+            guidance_scale: 7.5,
+            width: 512,
+            height: 512,
+          },
         }),
       }
     );
 
-    if (!response.ok) {
+    const contentType = response.headers.get("content-type") || "";
+
+    if (!response.ok || contentType.includes("application/json")) {
       const err = await response.text();
       return {
         statusCode: 200,
@@ -34,7 +43,7 @@ exports.handler = async function(event) {
 
     return {
       statusCode: 200,
-      headers: { "Content-Type": "image/jpeg" },
+      headers: { "Content-Type": "image/png" },
       body: base64,
       isBase64Encoded: true,
     };
