@@ -407,6 +407,11 @@ setGeneratedImg(url);
           )}
         </div>
       )}
+      <div style={{textAlign:"center",padding:"20px 0 0",position:"relative",zIndex:10}}>
+  <p style={{fontFamily:"'Dancing Script',cursive",fontSize:"13px",color:"#c4a8c4",letterSpacing:"0.1em"}}>
+    Developed by KehedLabs - ver. 1.0.1
+  </p>
+</div>
     </div>
   );
 }
