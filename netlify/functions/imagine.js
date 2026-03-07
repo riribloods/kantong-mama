@@ -6,6 +6,35 @@ exports.handler = async function(event) {
   try {
     const { prompt } = JSON.parse(event.body);
 
+    // Step 1: Translate prompt ke English via Groq
+    const translateRes = await fetch("https://api.groq.com/openai/v1/chat/completions", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "Authorization": `Bearer ${process.env.GROQ_API_KEY}`,
+      },
+      body: JSON.stringify({
+        model: "llama-3.3-70b-versatile",
+        max_tokens: 200,
+        messages: [
+          {
+            role: "system",
+            content: "You are a prompt translator. Translate the user's image description to English. Make it detailed and vivid for image generation. Return ONLY the translated prompt, nothing else."
+          },
+          {
+            role: "user",
+            content: prompt
+          }
+        ],
+      }),
+    });
+
+    const translateData = await translateRes.json();
+    const englishPrompt = translateData.choices?.[0]?.message?.content?.trim() || prompt;
+
+    console.log("English prompt:", englishPrompt);
+
+    // Step 2: Generate image dengan prompt English
     const response = await fetch(
       "https://router.huggingface.co/hf-inference/models/stabilityai/stable-diffusion-xl-base-1.0",
       {
@@ -15,11 +44,11 @@ exports.handler = async function(event) {
           "Content-Type": "application/json",
         },
         body: JSON.stringify({
-          inputs: prompt,
+          inputs: englishPrompt,
           parameters: {
-            negative_prompt: "ugly, blurry, low quality, deformed, nsfw",
-            num_inference_steps: 20,
-            guidance_scale: 7.5,
+            negative_prompt: "ugly, blurry, low quality, deformed, nsfw, text, watermark",
+            num_inference_steps: 25,
+            guidance_scale: 8,
           },
         }),
       }
