@@ -33,7 +33,10 @@ exports.handler = async function(event) {
     const encodedPrompt = encodeURIComponent(engPrompt + ", anime style, high quality");
     const imageUrl = `https://image.pollinations.ai/prompt/${encodedPrompt}?width=512&height=512&nologo=true`;
 
-    const imageRes = await fetch(imageUrl);
+    const controller = new AbortController();
+const timeout = setTimeout(() => controller.abort(), 25000);
+const imageRes = await fetch(imageUrl, { signal: controller.signal });
+clearTimeout(timeout);
     if (!imageRes.ok) throw new Error("Gagal generate gambar");
 
     const buffer = await imageRes.arrayBuffer();
