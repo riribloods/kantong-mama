@@ -207,6 +207,7 @@ Aturan: Bahasa Indonesia. Motivasi puitis & lembut. Solusi praktis & relevan. Na
       <div style={{textAlign:"center",padding:"44px 20px 28px",position:"relative",zIndex:10}}>
         <span style={{fontSize:"11px",letterSpacing:"0.3em",color:"#b89ab8",fontWeight:300,textTransform:"uppercase"}}>✦ dibuat dengan cinta ✦</span>
         <h1 style={{fontFamily:"'Playfair Display',serif",fontSize:"clamp(38px,7vw,62px)",fontWeight:700,color:"#5a3a5a",margin:"6px 0 0",lineHeight:1.1,letterSpacing:"-0.01em"}}>
+          <img src="/logo.png" alt="logo" style={{height:"65px", width:"65px", objectFit:"contain", verticalAlign:"middle", marginRight:"10px"}} />
           Kantong<span style={{fontStyle:"italic",color:"#c080b0",fontWeight:400}}> Mama</span>
         </h1>
         <p style={{color:"#b89ab8",fontSize:"13px",fontWeight:300,marginTop:"6px",letterSpacing:"0.1em"}}>
