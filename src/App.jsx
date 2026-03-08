@@ -95,43 +95,24 @@ Aturan: Bahasa Indonesia. Motivasi puitis & lembut. Solusi praktis & relevan. Na
     } finally { setChatLoading(false); }
   };
 
-  // ── Image generation: call backend /api/imagine ───────────────────────────
-  const generateImage = async () => {
+  // ── Image generation: call backend https://image.pollinations.ai/prompt/ ───────────────────────────
+    const generateImage = async () => {
     if (!imgPrompt.trim()) return;
     setImgLoading(true); setGeneratedImg(null); setImgError("");
     const style = IMAGE_STYLES.find(s=>s.id===selectedStyle);
     const fullPrompt = `${style.prompt}, ${imgPrompt}, high quality, detailed, beautiful illustration`;
     try {
-const encodedPrompt = encodeURIComponent(imgPrompt + ", anime style, high quality, detailed");
-const imageUrl = `https://image.pollinations.ai/prompt/${encodedPrompt}?width=512&height=512&nologo=true&model=flux&seed=${Date.now()}`;
-
-const res = await fetch(imageUrl);
-if (!res.ok) throw new Error("Gagal generate gambar");
-const blob = await res.blob();
-if (blob.size < 100) throw new Error("Gambar kosong, coba lagi");
-const url = URL.createObjectURL(blob);
-setGeneratedImg(url);
-  method:"POST", headers:{"Content-Type":"application/json"},
-  body: JSON.stringify({ prompt: fullPrompt }),
-});
-const contentType = res.headers.get("content-type") || "";
-if (contentType.includes("application/json")) {
-  const data = await res.json();
-  if (data.error) throw new Error(data.error);
-}
-const blob = await res.blob();
-if (blob.size < 100) throw new Error("Gambar kosong, coba lagi");
-const url = URL.createObjectURL(blob);
-setGeneratedImg(url);
+      const encodedPrompt = encodeURIComponent(fullPrompt);
+      const imageUrl = `https://image.pollinations.ai/prompt/${encodedPrompt}?width=512&height=512&nologo=true&model=flux&seed=${Date.now()}`;
+      const res = await fetch(imageUrl);
+      if (!res.ok) throw new Error("Gagal generate gambar");
+      const blob = await res.blob();
+      if (blob.size < 100) throw new Error("Gambar kosong, coba lagi");
+      const url = URL.createObjectURL(blob);
+      setGeneratedImg(url);
     } catch(e) {
       setImgError("Gagal membuat gambar. Coba lagi ya 🌸");
     } finally { setImgLoading(false); }
-  };
-
-  const shareWhatsApp = () => {
-    if (!generatedImg) return;
-    const text = encodeURIComponent(`✨ Dibuat dengan Cinta\n\n"${imgPrompt}"\n\nKehedLabs ©2026`);
-    window.open(`https://wa.me/?text=${text}`, "_blank");
   };
 
   const downloadImg = () => {
