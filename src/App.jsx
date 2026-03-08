@@ -102,7 +102,15 @@ Aturan: Bahasa Indonesia. Motivasi puitis & lembut. Solusi praktis & relevan. Na
     const style = IMAGE_STYLES.find(s=>s.id===selectedStyle);
     const fullPrompt = `${style.prompt}, ${imgPrompt}, high quality, detailed, beautiful illustration`;
     try {
-const res = await fetch("/api/imagine", {
+const encodedPrompt = encodeURIComponent(imgPrompt + ", anime style, high quality, detailed");
+const imageUrl = `https://image.pollinations.ai/prompt/${encodedPrompt}?width=512&height=512&nologo=true&model=flux&seed=${Date.now()}`;
+
+const res = await fetch(imageUrl);
+if (!res.ok) throw new Error("Gagal generate gambar");
+const blob = await res.blob();
+if (blob.size < 100) throw new Error("Gambar kosong, coba lagi");
+const url = URL.createObjectURL(blob);
+setGeneratedImg(url);
   method:"POST", headers:{"Content-Type":"application/json"},
   body: JSON.stringify({ prompt: fullPrompt }),
 });
